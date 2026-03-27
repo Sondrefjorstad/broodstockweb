@@ -1,0 +1,2415 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Broodstock Capital — Investerer i morgendagens sjømatnæring</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* =============================================
+       DESIGN TOKENS
+    ============================================= */
+    :root {
+      --deep:       #040e1b;
+      --mid:        #081828;
+      --surface:    #0d2238;
+      --elevated:   #102840;
+      --blue:       #7CCDE0;
+      --blue-dim:   rgba(124, 205, 224, 0.25);
+      --blue-faint: rgba(124, 205, 224, 0.07);
+      --cream:      #EDE8E0;
+      --muted:      rgba(237,232,224,0.45);
+      --faint:      rgba(237,232,224,0.15);
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    /* Background video */
+    #bg-video {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center 30%;
+      z-index: -1;
+    }
+
+    body {
+      background-color: var(--deep);
+      color: var(--cream);
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* =============================================
+       NAVIGATION
+    ============================================= */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      padding: 1.4rem 4rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.5s ease, border-color 0.5s ease;
+      border-bottom: 1px solid transparent;
+    }
+
+    nav.scrolled {
+      background: rgba(4, 14, 27, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom-color: var(--faint);
+    }
+
+    .nav-logo-wrap {
+      line-height: 0;
+    }
+
+    .nav-logo-wrap img {
+      height: 48px;
+      display: block;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      transition: color 0.25s ease;
+    }
+
+    .nav-links a:hover { color: var(--blue); }
+
+    /* =============================================
+       HERO
+    ============================================= */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 10rem 4rem 8rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Underwater caustic light blobs */
+    .hero-canvas {
+      position: absolute;
+      inset: 0;
+      background: rgba(4, 10, 20, 0.55);
+    }
+
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      will-change: transform;
+    }
+
+    .blob-1 {
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(124,205,224,0.22) 0%, transparent 65%);
+      top: -20%; left: -15%;
+      animation: drift1 18s ease-in-out infinite alternate;
+    }
+
+    .blob-2 {
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(10,60,110,0.7) 0%, transparent 70%);
+      bottom: -10%; right: -10%;
+      animation: drift2 22s ease-in-out infinite alternate;
+    }
+
+    .blob-3 {
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(124,205,224,0.12) 0%, transparent 70%);
+      top: 40%; left: 55%;
+      animation: drift3 14s ease-in-out infinite alternate;
+    }
+
+    .blob-4 {
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(5,25,55,0.9) 0%, transparent 70%);
+      top: 20%; left: 20%;
+      animation: drift4 25s ease-in-out infinite alternate;
+    }
+
+    @keyframes drift1 {
+      0%   { transform: translate(0, 0) scale(1); }
+      50%  { transform: translate(60px, -40px) scale(1.08); }
+      100% { transform: translate(-30px, 70px) scale(0.95); }
+    }
+    @keyframes drift2 {
+      0%   { transform: translate(0, 0) scale(1); }
+      50%  { transform: translate(-50px, 30px) scale(1.05); }
+      100% { transform: translate(40px, -60px) scale(0.97); }
+    }
+    @keyframes drift3 {
+      0%   { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-70px, 40px) scale(1.12); }
+    }
+    @keyframes drift4 {
+      0%   { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(50px, -30px) scale(0.9); }
+    }
+
+    /* Fine grid */
+    .hero-grid-overlay {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(124,205,224,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(124,205,224,0.025) 1px, transparent 1px);
+      background-size: 72px 72px;
+    }
+
+    /* Bubbles layer */
+    .bubbles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .bbl {
+      position: absolute;
+      bottom: -60px;
+      border-radius: 50%;
+      background: transparent;
+      border: 1px solid rgba(124,205,224,0.18);
+      animation: bubbleRise linear infinite;
+    }
+
+    @keyframes bubbleRise {
+      0%   { transform: translateY(0) translateX(0); opacity: 0; }
+      8%   { opacity: 0.8; }
+      85%  { opacity: 0.3; }
+      100% { transform: translateY(-105vh) translateX(var(--bx)); opacity: 0; }
+    }
+
+    /* Hero content */
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 860px;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.8rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 2.25rem;
+      opacity: 0;
+      animation: slideUp 1s 0.15s cubic-bezier(0.22,1,0.36,1) forwards;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 7.5vw, 6.8rem);
+      font-weight: 300;
+      line-height: 1.02;
+      letter-spacing: -0.025em;
+      color: var(--cream);
+      margin-bottom: 2rem;
+      opacity: 0;
+      animation: slideUp 1s 0.4s cubic-bezier(0.22,1,0.36,1) forwards;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--blue);
+    }
+
+    .hero-sub {
+      font-size: 1.1rem;
+      font-weight: 300;
+      color: var(--muted);
+      max-width: 500px;
+      margin: 0 auto 3.25rem;
+      line-height: 1.8;
+      opacity: 0;
+      animation: slideUp 1s 0.65s cubic-bezier(0.22,1,0.36,1) forwards;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1.25rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: slideUp 1s 0.9s cubic-bezier(0.22,1,0.36,1) forwards;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      padding: 1rem 2.6rem;
+      background: var(--blue);
+      color: var(--deep);
+      font-family: 'Jost', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background 0.25s ease, transform 0.25s ease;
+    }
+
+    .btn-primary:hover {
+      background: #9bdaed;
+      transform: translateY(-2px);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      padding: 1rem 2.6rem;
+      border: 1px solid var(--faint);
+      color: var(--muted);
+      font-family: 'Jost', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: border-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--blue-dim);
+      color: var(--blue);
+      transform: translateY(-2px);
+    }
+
+    .hero-scroll-indicator {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      opacity: 0;
+      animation: fadeIn 1s 1.4s ease forwards;
+    }
+
+    .scroll-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--faint);
+    }
+
+    .scroll-bar {
+      width: 1px;
+      height: 56px;
+      background: linear-gradient(to bottom, var(--blue-dim), transparent);
+      animation: scrollPulse 2.2s ease-in-out infinite;
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.4; transform: scaleY(1); }
+      50% { opacity: 1; transform: scaleY(1.15); }
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    /* =============================================
+       SHARED SECTION STYLES
+    ============================================= */
+    .section {
+      padding: 9rem 4rem;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .label {
+      display: inline-block;
+      font-size: 1.05rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 1.25rem;
+      font-weight: 400;
+    }
+
+    .section-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3.6rem);
+      font-weight: 300;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: var(--cream);
+    }
+
+    .section-heading em {
+      font-style: italic;
+      color: var(--blue);
+    }
+
+    /* Horizontal rule with label — like the logo's "CAPITAL" lines */
+    .ruled-label {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .ruled-label::before,
+    .ruled-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: rgba(124,205,224,0.2);
+    }
+
+    .ruled-label::before { background: linear-gradient(to right, transparent, rgba(124,205,224,0.2)); }
+    .ruled-label::after  { background: linear-gradient(to left, transparent, rgba(124,205,224,0.2)); }
+
+    /* =============================================
+       MISSION SECTION
+    ============================================= */
+    .mission {
+      background: rgba(6, 16, 28, 0.88);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mission::after {
+      content: '';
+      position: absolute;
+      top: -300px; right: -300px;
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(124,205,224,0.05) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .mission-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.2rem, 2.1vw, 1.7rem);
+      font-weight: 300;
+      line-height: 1.6;
+      color: var(--cream);
+      max-width: 820px;
+    }
+
+    .mission-meta {
+      margin-top: 3.5rem;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    @media (max-width: 700px) { .mission-meta { grid-template-columns: 1fr; } }
+
+    .mission-stat {
+      position: relative;
+      padding: 1.5rem 2.25rem;
+      border: 1px solid rgba(124,205,224,0.12);
+      background: linear-gradient(135deg, rgba(124,205,224,0.06) 0%, rgba(4,14,27,0.3) 100%);
+      overflow: hidden;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .mission-stat::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(to right, var(--blue), transparent);
+    }
+
+    .mission-stat::after {
+      content: '';
+      position: absolute;
+      bottom: -40px; right: -40px;
+      width: 120px; height: 120px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(124,205,224,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .mission-stat-val {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 6rem;
+      font-weight: 300;
+      color: var(--blue);
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+
+    .mission-stat-lab {
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      line-height: 1.5;
+      text-align: right;
+    }
+
+    /* =============================================
+       PILLARS (WHAT WE DO)
+    ============================================= */
+    .pillars-bg { background: rgba(4, 12, 22, 0.82); }
+
+    .pillars-intro {
+      max-width: 600px;
+      margin-bottom: 5rem;
+    }
+
+    .pillars-intro p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-top: 1.5rem;
+      line-height: 1.85;
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1px;
+      background: var(--faint);
+    }
+
+    .pillar--full {
+      grid-column: 1 / -1;
+    }
+
+    .pillar {
+      background: rgba(4, 12, 22, 0.82);
+      padding: 3.5rem 3rem 4rem;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.4s ease;
+    }
+
+    .pillar::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(to right, var(--blue), transparent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.55s cubic-bezier(0.22,1,0.36,1);
+    }
+
+    .pillar:hover { background: rgba(124,205,224,0.09); }
+    .pillar:hover::before { transform: scaleX(1); }
+
+    .pillar-icon {
+      width: 44px; height: 44px;
+      margin-bottom: 2.25rem;
+      color: var(--blue);
+      opacity: 0.9;
+    }
+
+    .pillar-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 400;
+      color: var(--cream);
+      letter-spacing: -0.015em;
+      margin-bottom: 1.5rem;
+    }
+
+    .pillar-body {
+      font-size: 1rem;
+      color: var(--muted);
+      line-height: 1.85;
+    }
+
+    .ownership-stack {
+      margin-top: 1.75rem;
+      display: flex;
+      flex-direction: row;
+      gap: 0;
+    }
+
+    .ownership-block {
+      flex: 1;
+      padding: 0 2rem 0 1.5rem;
+      border-left: 1px solid rgba(124,205,224,0.3);
+    }
+
+    .ownership-block:first-child { padding-left: 0; border-left: none; }
+
+    .ownership-block strong {
+      display: block;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--cream);
+      margin-bottom: 0.3rem;
+      letter-spacing: 0.02em;
+    }
+
+    .ownership-block p {
+      font-size: 0.93rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    /* =============================================
+       CRITERIA
+    ============================================= */
+    .criteria-bg {
+      background: rgba(6, 16, 28, 0.90);
+      position: relative;
+    }
+
+    .criteria-bg::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(to right, transparent, rgba(124,205,224,0.2), transparent);
+    }
+
+    .criteria-layout {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 7rem;
+      align-items: start;
+      margin-top: 4.5rem;
+    }
+
+    .criteria-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .criteria-item {
+      display: grid;
+      grid-template-columns: 4.5rem 1fr;
+      gap: 1.5rem;
+      align-items: start;
+      padding: 2rem 0;
+      border-bottom: 1px solid var(--faint);
+    }
+
+    .criteria-item:last-child { border-bottom: none; }
+
+    .crit-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.8rem;
+      font-weight: 300;
+      color: var(--blue);
+      opacity: 0.6;
+      line-height: 1;
+      padding-top: 0;
+    }
+
+    .crit-text {
+      font-size: 1rem;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    /* Stats sidebar */
+    .criteria-aside {
+      position: sticky;
+      top: 8rem;
+    }
+
+    .stats-block {
+      border: 1px solid rgba(124,205,224,0.15);
+      background: var(--blue-faint);
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .stat-row {
+      padding: 2.5rem 3rem;
+      border-bottom: 1px solid var(--faint);
+      text-align: center;
+    }
+
+    .stat-row:last-child { border-bottom: none; }
+
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 4.5rem;
+      font-weight: 300;
+      color: var(--blue);
+      line-height: 1;
+      display: block;
+    }
+
+    .stat-suffix {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      vertical-align: super;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 0.6rem;
+      display: block;
+    }
+
+    /* =============================================
+       PORTFOLIO
+    ============================================= */
+    .portfolio-bg { background: rgba(4, 12, 22, 0.85); }
+
+    .portfolio-intro {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 560px;
+      line-height: 1.85;
+      margin-top: 1.5rem;
+    }
+
+    .portfolio-sub-label {
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 4.5rem 0 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .portfolio-sub-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--faint);
+    }
+
+    .active-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--faint);
+      margin-bottom: 5rem;
+    }
+
+    .portfolio-card {
+      background: rgba(4, 12, 22, 0.85);
+      padding: 3.5rem 3.5rem 4rem;
+      transition: background 0.35s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .portfolio-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 3.5rem; right: 3.5rem;
+      height: 1px;
+      background: linear-gradient(to right, var(--blue-dim), transparent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.55s cubic-bezier(0.22,1,0.36,1);
+    }
+
+    .portfolio-card:hover { background: rgba(124,205,224,0.09); }
+    .portfolio-card:hover::after { transform: scaleX(1); }
+
+    .card-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--blue);
+      border: 1px solid rgba(124,205,224,0.3);
+      padding: 0.3rem 0.8rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .card-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.8rem;
+      font-weight: 300;
+      color: var(--cream);
+      letter-spacing: -0.025em;
+      line-height: 1;
+      margin-bottom: 1.25rem;
+    }
+
+    .card-desc {
+      font-size: 1rem;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    /* Logo areas inside portfolio cards */
+    .card-logo-area {
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2.5rem 3rem;
+      margin: -3.5rem -3.5rem 2.5rem;
+      height: 140px;
+    }
+
+    .card-logo-area img {
+      max-height: 64px;
+      max-width: 100%;
+      object-fit: contain;
+    }
+
+    /* Exits */
+    .exits-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1px;
+      background: var(--faint);
+    }
+
+    .exit-item {
+      background: rgba(4, 12, 22, 0.85);
+      padding: 2.25rem 1.5rem;
+      text-align: center;
+      transition: background 0.3s ease;
+    }
+
+    .exit-item:hover { background: rgba(124,205,224,0.09); }
+
+    /* Logo container inside exit cards */
+    .exit-logo-area {
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem 1rem;
+      margin: -2.25rem -1.5rem 1.25rem;
+      height: 90px;
+    }
+
+    .exit-logo-area img {
+      max-height: 40px;
+      max-width: 100%;
+      object-fit: contain;
+    }
+
+    .exit-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      font-weight: 400;
+      color: var(--cream);
+      opacity: 0.5;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.5rem;
+    }
+
+    .exit-year {
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* =============================================
+       INVESTMENT INFO CARDS
+    ============================================= */
+
+    /* Grid wrappers */
+    .inv-active-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--faint);
+      margin-bottom: 5rem;
+    }
+
+    .inv-exits-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1px;
+      background: var(--faint);
+    }
+
+    /* Card shell */
+    .inv-card {
+      background: rgba(4, 12, 22, 0.85);
+      display: flex;
+      flex-direction: column;
+      transition: background 0.35s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .inv-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(to right, var(--blue), transparent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.55s cubic-bezier(0.22,1,0.36,1);
+    }
+
+    .inv-card:hover { background: rgba(124,205,224,0.07); }
+    .inv-card:hover::before { transform: scaleX(1); }
+
+    /* Logo area */
+    .inv-logo {
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 2.5rem;
+      height: 130px;
+      flex-shrink: 0;
+    }
+
+    .inv-logo img {
+      max-height: 58px;
+      max-width: 100%;
+      object-fit: contain;
+    }
+
+    .inv-card--exit .inv-logo {
+      height: 96px;
+      padding: 1.25rem 1.5rem;
+    }
+
+    .inv-card--exit .inv-logo img {
+      max-height: 42px;
+    }
+
+    /* Card body */
+    .inv-body {
+      padding: 2.25rem 2.75rem 2.75rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .inv-card--exit .inv-body {
+      padding: 1.5rem 1.5rem 2rem;
+    }
+
+    /* Status / exit badge */
+    .inv-badge {
+      display: inline-block;
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 0.28rem 0.75rem;
+      border: 1px solid rgba(124,205,224,0.35);
+      color: var(--blue);
+      margin-bottom: 1.25rem;
+      align-self: flex-start;
+    }
+
+    .inv-badge--exit {
+      border-color: var(--faint);
+      color: var(--muted);
+    }
+
+    .inv-badge-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .inv-badge-row .inv-badge {
+      margin-bottom: 0;
+    }
+
+    .inv-website-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.65rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      border: 1px solid var(--faint);
+      padding: 0.28rem 0.65rem;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .inv-website-btn:hover {
+      color: var(--blue);
+      border-color: rgba(124,205,224,0.35);
+    }
+
+    .inv-website-btn svg { opacity: 0.6; }
+
+    /* Tagline */
+    .inv-tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.55rem;
+      font-weight: 400;
+      font-style: italic;
+      color: var(--cream);
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    .inv-card--exit .inv-tagline {
+      font-size: 1.1rem;
+      margin-bottom: 0.75rem;
+    }
+
+    /* Description */
+    .inv-desc {
+      font-size: 0.95rem;
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 1.75rem;
+      flex: 1;
+    }
+
+    .inv-card--exit .inv-desc {
+      font-size: 0.82rem;
+      margin-bottom: 0.4rem;
+      overflow: hidden;
+      max-height: 5rem;
+      line-height: 1.7;
+      transition: max-height 0.4s ease;
+    }
+
+    .inv-desc.expanded {
+      max-height: 300px;
+    }
+
+    /* Expand toggle button */
+    .inv-toggle {
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--blue);
+      font-family: 'Jost', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: none;
+      margin-bottom: 1rem;
+      opacity: 0.8;
+      transition: opacity 0.2s;
+    }
+
+    .inv-card--exit .inv-toggle { display: block; }
+    .inv-toggle:hover { opacity: 1; }
+
+    /* Meta items */
+    .inv-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem 2.5rem;
+      padding: 1.5rem 0;
+      border-top: 1px solid var(--faint);
+      border-bottom: 1px solid var(--faint);
+      margin-bottom: 1.5rem;
+    }
+
+    .inv-card--exit .inv-meta {
+      gap: 0.75rem 1.25rem;
+      padding: 1rem 0;
+      margin-bottom: 1.1rem;
+    }
+
+    .inv-meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.18rem;
+    }
+
+    .inv-meta-item span {
+      font-size: 0.65rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .inv-meta-item strong {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--cream);
+    }
+
+    .inv-card--exit .inv-meta-item span  { font-size: 0.6rem; }
+    .inv-card--exit .inv-meta-item strong { font-size: 0.8rem; }
+
+    /* Revenue growth */
+    .inv-growth {
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+    }
+
+    .inv-growth-label {
+      font-size: 0.62rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-right: 0.25rem;
+    }
+
+    .inv-growth-from {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      color: var(--muted);
+    }
+
+    .inv-growth-arrow {
+      color: var(--blue);
+      font-size: 0.9rem;
+      opacity: 0.7;
+    }
+
+    .inv-growth-to {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.55rem;
+      font-weight: 400;
+      color: var(--blue);
+      line-height: 1;
+    }
+
+    .inv-growth-unit {
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .inv-card--exit .inv-growth-from { font-size: 0.95rem; }
+    .inv-card--exit .inv-growth-to   { font-size: 1.25rem; }
+
+    .inv-growth-year {
+      display: block;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.6rem;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 0.1rem;
+    }
+
+    /* Bar chart */
+    .rev-chart { margin-top: 0.5rem; }
+
+    .rev-cols {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 0.6rem;
+    }
+
+    .rev-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.2rem;
+    }
+
+    .rev-val {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1;
+    }
+
+    .rev-val--hi {
+      color: var(--blue);
+      font-size: 1.05rem;
+    }
+
+    .rev-bar {
+      width: 44px;
+      background: rgba(124, 205, 224, 0.15);
+      border-radius: 2px 2px 0 0;
+      border-top: 2px solid rgba(124, 205, 224, 0.35);
+    }
+
+    .rev-bar--hi {
+      background: rgba(124, 205, 224, 0.3);
+      border-top-color: var(--blue);
+    }
+
+    .inv-card--exit .rev-bar { width: 36px; }
+
+    .rev-yr {
+      font-size: 0.58rem;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      font-family: 'Jost', sans-serif;
+      font-weight: 400;
+    }
+
+    .rev-unit {
+      display: block;
+      font-size: 0.58rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 0.9rem;
+      text-align: center;
+    }
+
+    /* =============================================
+       TEAM
+    ============================================= */
+    .team-bg { background: rgba(6, 16, 28, 0.88); }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      margin-top: 4rem;
+    }
+
+    @media (max-width: 1100px) { .team-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px)  { .team-grid { grid-template-columns: 1fr; } }
+
+    .team-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--faint);
+      border-radius: 4px;
+      overflow: hidden;
+      transition: border-color 0.3s ease, transform 0.3s ease;
+    }
+
+    .team-card:hover {
+      border-color: rgba(124,205,224,0.25);
+      transform: translateY(-3px);
+    }
+
+    .team-photo-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      overflow: hidden;
+    }
+
+    .team-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      filter: grayscale(30%) brightness(0.88);
+      transition: filter 0.4s ease, transform 0.5s ease;
+      display: block;
+    }
+
+    .team-card:hover .team-photo-wrap img {
+      filter: grayscale(0%) brightness(0.95);
+      transform: scale(1.03);
+    }
+
+    .team-photo-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(4,14,27,0.7) 0%, rgba(4,14,27,0.1) 50%, transparent 100%);
+      pointer-events: none;
+    }
+
+    .team-info {
+      padding: 1.4rem 1.5rem 0;
+    }
+
+    .team-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem;
+      font-weight: 500;
+      color: var(--cream);
+      line-height: 1.15;
+      margin-bottom: 0.25rem;
+    }
+
+    .team-title {
+      font-size: 0.68rem;
+      font-weight: 400;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 1.2rem;
+    }
+
+    .team-contacts {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--faint);
+      margin-bottom: 1.2rem;
+    }
+
+    .team-contact-link {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 300;
+      letter-spacing: 0.03em;
+      transition: color 0.2s ease;
+    }
+
+    .team-contact-link:hover { color: var(--blue); }
+
+    .team-contact-link svg {
+      flex-shrink: 0;
+      opacity: 0.5;
+    }
+
+    .team-contact-link:hover svg { opacity: 1; }
+
+    /* Expandable bio */
+    .team-bio-wrap {
+      overflow: hidden;
+      max-height: 0;
+      transition: max-height 0.45s ease;
+    }
+
+    .team-bio-wrap.open { max-height: 800px; }
+
+    .team-bio {
+      padding: 1rem 1.5rem 0;
+      border-top: 1px solid var(--faint);
+    }
+
+    .team-bio p {
+      font-size: 0.8rem;
+      line-height: 1.75;
+      color: var(--muted);
+      margin-bottom: 1.1rem;
+    }
+
+    .team-bio-section {
+      margin-bottom: 1rem;
+    }
+
+    .team-bio-section h4 {
+      font-size: 0.6rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 0.5rem;
+      font-weight: 400;
+    }
+
+    .team-bio-section ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .team-bio-section ul li {
+      font-size: 0.77rem;
+      color: var(--muted);
+      line-height: 1.6;
+      padding-left: 0.8rem;
+      position: relative;
+    }
+
+    .team-bio-section ul li::before {
+      content: '–';
+      position: absolute;
+      left: 0;
+      color: var(--blue);
+      opacity: 0.5;
+    }
+
+    .team-expand-btn {
+      width: 100%;
+      padding: 0.85rem 1.5rem;
+      background: none;
+      border: none;
+      border-top: 1px solid var(--faint);
+      color: var(--muted);
+      font-family: 'Jost', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: color 0.2s ease, background 0.2s ease;
+      margin-top: 0;
+    }
+
+    .team-expand-btn:hover {
+      color: var(--blue);
+      background: rgba(124,205,224,0.04);
+    }
+
+    .team-expand-btn svg {
+      transition: transform 0.35s ease;
+      opacity: 0.5;
+    }
+
+    .team-expand-btn.open svg { transform: rotate(180deg); }
+    .team-expand-btn.open { color: var(--blue); }
+
+    /* =============================================
+       NEWS
+    ============================================= */
+    .news-bg { background: rgba(8, 20, 34, 0.90); }
+
+    .news-list {
+      margin-top: 4rem;
+    }
+
+    .news-row {
+      display: grid;
+      grid-template-columns: 6.5rem 1fr 1.5rem;
+      align-items: center;
+      gap: 2.5rem;
+      padding: 2rem 0;
+      border-bottom: 1px solid var(--faint);
+      text-decoration: none;
+      color: inherit;
+      transition: all 0.3s ease;
+    }
+
+    .news-list .news-row:first-child {
+      border-top: 1px solid var(--faint);
+    }
+
+    .news-row:hover .news-row-title { color: var(--blue); }
+    .news-row:hover .news-row-arrow { transform: translateX(5px); color: var(--blue); }
+
+    .news-row-date {
+      font-size: 0.85rem;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .news-row-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 400;
+      color: var(--cream);
+      line-height: 1.3;
+      transition: color 0.25s ease;
+    }
+
+    .news-row-arrow {
+      color: var(--muted);
+      transition: transform 0.3s ease, color 0.25s ease;
+    }
+
+    /* =============================================
+       FOOTER
+    ============================================= */
+    footer {
+      background: rgba(3, 9, 18, 0.94);
+      padding: 6rem 4rem 3rem;
+      border-top: 1px solid var(--faint);
+    }
+
+    .footer-top {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 5rem;
+      align-items: start;
+      padding-bottom: 5rem;
+      border-bottom: 1px solid var(--faint);
+      margin-bottom: 3rem;
+    }
+
+    .footer-logo-wrap {
+      display: inline-block;
+      margin-bottom: 2rem;
+      line-height: 0;
+    }
+
+    .footer-logo-wrap img { height: 40px; }
+
+    .footer-tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 300;
+      color: var(--muted);
+      line-height: 1.5;
+      max-width: 380px;
+    }
+
+    .footer-nav {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      text-align: right;
+      padding-top: 0.5rem;
+    }
+
+    .footer-nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: color 0.25s ease;
+    }
+
+    .footer-nav a:hover { color: var(--blue); }
+
+    .footer-bottom {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-copy {
+      font-size: 0.82rem;
+      color: var(--faint);
+      letter-spacing: 0.04em;
+    }
+
+    .footer-addresses {
+      max-width: 1120px;
+      margin: 0 auto 3rem;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--faint);
+      border: 1px solid var(--faint);
+    }
+
+    .footer-address {
+      background: rgba(3, 9, 18, 0.94);
+      padding: 2rem 2.5rem;
+    }
+
+    .footer-address-city {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 0.9rem;
+      font-weight: 400;
+    }
+
+    .footer-address p {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.8;
+      letter-spacing: 0.03em;
+    }
+
+    /* =============================================
+       SCROLL REVEAL
+    ============================================= */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.85s cubic-bezier(0.22,1,0.36,1),
+                  transform 0.85s cubic-bezier(0.22,1,0.36,1);
+    }
+
+    .reveal.in { opacity: 1; transform: translateY(0); }
+
+    .d1 { transition-delay: 0.08s; }
+    .d2 { transition-delay: 0.16s; }
+    .d3 { transition-delay: 0.24s; }
+    .d4 { transition-delay: 0.32s; }
+    .d5 { transition-delay: 0.40s; }
+
+    /* =============================================
+       RESPONSIVE
+    ============================================= */
+    @media (max-width: 1000px) {
+      .criteria-layout { grid-template-columns: 1fr; gap: 4rem; }
+      .criteria-aside  { position: static; }
+      .stats-block { display: grid; grid-template-columns: repeat(3,1fr); }
+      .stat-row { border-bottom: none; border-right: 1px solid var(--faint); }
+      .stat-row:last-child { border-right: none; }
+    }
+
+    @media (max-width: 800px) {
+      nav { padding: 1.2rem 2rem; }
+      .nav-links { display: none; }
+      .section { padding: 6rem 2rem; }
+      .pillars-grid { grid-template-columns: 1fr; }
+      .pillar--full { grid-column: 1; }
+      .ownership-stack { flex-direction: column; gap: 1.5rem; }
+      .ownership-block { padding: 0 0 0 1.25rem; border-left: 1px solid rgba(124,205,224,0.3); }
+      .ownership-block:first-child { padding-left: 1.25rem; border-left: 1px solid rgba(124,205,224,0.3); }
+      .active-grid { grid-template-columns: 1fr; }
+      .exits-grid  { grid-template-columns: repeat(3, 1fr); }
+      footer { padding: 4rem 2rem 2.5rem; }
+      .footer-top { grid-template-columns: 1fr; gap: 3rem; }
+      .footer-nav { text-align: left; }
+      .mission-meta { flex-direction: column; gap: 2rem; }
+      .stats-block { display: block; }
+      .stat-row { border-right: none; border-bottom: 1px solid var(--faint); }
+      .stat-row:last-child { border-bottom: none; }
+    }
+
+    @media (max-width: 520px) {
+      .exits-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <video id="bg-video" autoplay muted loop playsinline>
+    <source src="video-K7TKLQMOKr.mp4" type="video/mp4">
+  </video>
+
+  <!-- ─────────────────────────── NAVIGATION ─────────────────────────── -->
+  <nav id="main-nav">
+    <div class="nav-logo-wrap">
+      <img src="brand_assets/Broodstock logo.svg" alt="Broodstock Capital">
+    </div>
+    <ul class="nav-links">
+      <li><a href="#misjon">Om oss</a></li>
+      <li><a href="#hva-vi-gjor">Hva vi gjør</a></li>
+      <li><a href="#kriterier">Kriterier</a></li>
+      <li><a href="#portefolje">Portefølje</a></li>
+      <li><a href="#team">Team</a></li>
+      <li><a href="#nyheter">Nyheter</a></li>
+    </ul>
+  </nav>
+
+  <!-- ─────────────────────────── HERO ─────────────────────────── -->
+  <section class="hero">
+    <div class="hero-canvas">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+      <div class="blob blob-3"></div>
+      <div class="blob blob-4"></div>
+    </div>
+    <div class="hero-grid-overlay"></div>
+    <div class="bubbles" id="bubbles-container"></div>
+
+    <div class="hero-content">
+      <p class="hero-eyebrow">Broodstock Capital &mdash; Partnereid forvaltningsselskap</p>
+      <h1 class="hero-title">
+        Investerer i<br><em>morgendagens</em><br>sjømatnæring
+      </h1>
+      <p class="hero-sub">
+        Gjennom kapital, kompetanse og aktivt eierskap skaper vi varige verdier og tydelige spor for en bærekraftig sjømatnæring.
+      </p>
+      <div class="hero-actions">
+        <a href="#portefolje" class="btn-primary">
+          Se portefølje
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="#kriterier" class="btn-ghost">Investeringskriterier</a>
+      </div>
+    </div>
+
+    <div class="hero-scroll-indicator">
+      <span class="scroll-label">Scroll</span>
+      <div class="scroll-bar"></div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────── MISSION ─────────────────────────── -->
+  <section class="section mission" id="misjon">
+    <div class="container">
+      <span class="label reveal">Om oss</span>
+      <p class="mission-text reveal d1">
+        Broodstock Capital er et partnereid forvaltningsselskap med lokal tilstedeværelse og globalt nedslagsfelt innen sjømatnæringen — forpliktet til å skape varige verdier og tydelige spor.
+      </p>
+      <div class="mission-meta reveal d2">
+        <div class="mission-stat">
+          <span class="mission-stat-val">4</span>
+          <span class="mission-stat-lab">Dedikerte medarbeidere</span>
+        </div>
+        <div class="mission-stat">
+          <span class="mission-stat-val">3×</span>
+          <span class="mission-stat-lab">Vekst i porteføljeomsetning</span>
+        </div>
+        <div class="mission-stat">
+          <span class="mission-stat-val">5</span>
+          <span class="mission-stat-lab">Vellykkede exits</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────── WHAT WE DO ─────────────────────────── -->
+  <section class="section pillars-bg" id="hva-vi-gjor">
+    <div class="container">
+      <div class="pillars-intro">
+        <span class="label reveal">Hva gjør vi</span>
+        <h2 class="section-heading reveal d1">
+          Kapital, kompetanse<br>og <em>aktivt eierskap</em>
+        </h2>
+      </div>
+
+      <div class="pillars-grid">
+        <!-- Kapital -->
+        <div class="pillar reveal">
+          <svg class="pillar-icon" viewBox="0 0 44 44" fill="none">
+            <circle cx="22" cy="22" r="18" stroke="currentColor" stroke-width="1.2"/>
+            <path d="M22 12v20M17 17l5-5 5 5M17 27l5 5 5-5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <h3 class="pillar-title">Kapital</h3>
+          <p class="pillar-body">
+            Vi bruker kapital som aktivt verktøy for å balansere risiko for eksisterende eiere, samtidig som ny kapital skal være utløsende for å realisere vekst og utvikling.
+          </p>
+          <p class="pillar-body" style="margin-top:1rem;">
+            Vi har høye krav til likviditet og skal alltid være i stand til å støtte enkeltselskaper med behov og gjøre nye attraktive investeringer. Vi skal tåle nedgangstider og være med i oppgangstider.
+          </p>
+        </div>
+
+        <!-- Kompetanse -->
+        <div class="pillar reveal d1">
+          <svg class="pillar-icon" viewBox="0 0 44 44" fill="none">
+            <path d="M6 34c4-8 10-12 16-12s12 4 16 12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+            <circle cx="22" cy="16" r="6" stroke="currentColor" stroke-width="1.2"/>
+            <path d="M32 19c3 1 5 3 7 6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M12 19c-3 1-5 3-7 6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+          <h3 class="pillar-title">Kompetanse</h3>
+          <p class="pillar-body">
+            Et kompetent team på fem dedikerte medarbeidere med dyp bransjekunnskap og erfaring fra sjømatnæringen. Vi bringer ekte innsikt inn i hvert partnerskap.
+          </p>
+        </div>
+
+        <!-- Aktivt eierskap -->
+        <div class="pillar pillar--full reveal d2">
+          <svg class="pillar-icon" viewBox="0 0 44 44" fill="none">
+            <path d="M22 6L6 18v22h11V28h10v12h11V18L22 6z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <h3 class="pillar-title">Aktivt eierskap</h3>
+          <div class="ownership-stack">
+            <div class="ownership-block">
+              <strong>Langsiktig eier</strong>
+              <p>Vi eier så lenge vi mener vi er den beste eieren for selskapet — ikke lenger, ikke kortere.</p>
+            </div>
+            <div class="ownership-block">
+              <strong>Utålmodig eier</strong>
+              <p>Strategisk utvikling og lønnsomhetsforbedringer skal gjennomføres med høyt tempo.</p>
+            </div>
+            <div class="ownership-block">
+              <strong>Aktiv eier</strong>
+              <p>Vi støtter selskapene med å realisere den planen vi i felleskap har lagt — strategisk, operasjonelt og finansielt.</p>
+            </div>
+            <div class="ownership-block">
+              <strong>Verdiskapende partner</strong>
+              <p>Vi bidrar der vi har styrker, uten å gå i beina på ledelsen i daglig drift.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────── CRITERIA ─────────────────────────── -->
+  <section class="section criteria-bg" id="kriterier">
+    <div class="container">
+      <span class="label reveal">Hva ser vi etter</span>
+      <h2 class="section-heading reveal d1">Investeringskriterier</h2>
+
+      <div class="criteria-layout">
+        <ul class="criteria-list">
+          <li class="criteria-item reveal">
+            <span class="crit-num">01</span>
+            <span class="crit-text">Selskap som bidrar til en bærekraftig utvikling av sjømatnæring med selskapsverdi på mellom <strong style="color:var(--cream)">50–400 mNOK</strong>.</span>
+          </li>
+          <li class="criteria-item reveal d1">
+            <span class="crit-num">02</span>
+            <span class="crit-text">Eierandelen må gi oss aktiv innflytelse, enten alene eller i partnerskap — typisk <strong style="color:var(--cream)">over 50%</strong>. Ingen absolutte krav.</span>
+          </li>
+          <li class="criteria-item reveal d2">
+            <span class="crit-num">03</span>
+            <span class="crit-text">Selskaper med motivert og kompetent ledelse og medarbeidere med sammenfallende verdisett med Broodstock Capital.</span>
+          </li>
+          <li class="criteria-item reveal d3">
+            <span class="crit-num">04</span>
+            <span class="crit-text">Virksomheter med en posisjon og konkurransefortrinn som sannsynliggjør vekst og attraktiv avkastning over tid.</span>
+          </li>
+          <li class="criteria-item reveal d4">
+            <span class="crit-num">05</span>
+            <span class="crit-text">Selskaper der Broodstock Capital kan bidra som en verdiskapende partner — og gjennom det bidra til bærekraftig endring i næringen.</span>
+          </li>
+        </ul>
+
+        <div class="criteria-aside reveal d2">
+          <div class="stats-block">
+            <div class="stat-row">
+              <span class="stat-num" data-count="50">0</span>
+              <span class="stat-label">Minimumsverdi — mNOK</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-num" data-count="400">0</span>
+              <span class="stat-label">Maksimumsverdi — mNOK</span>
+            </div>
+            <div class="stat-row">
+              <div style="display:flex;align-items:baseline;justify-content:center;gap:0.1rem;">
+                <span class="stat-num" data-count="50">0</span><span style="font-family:'Cormorant Garamond',serif;font-size:2.5rem;color:var(--blue);line-height:1;">%+</span>
+              </div>
+              <span class="stat-label">Typisk eierandel</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────── PORTFOLIO ─────────────────────────── -->
+  <section class="section portfolio-bg" id="portefolje">
+    <div class="container">
+      <span class="label reveal">Portefølje</span>
+      <h2 class="section-heading reveal d1">
+        Investerer i og utvikler<br><em>morgendagens bedrifter</em>
+      </h2>
+      <p class="portfolio-intro reveal d2">
+        Porteføljeselskapene våre har ledende posisjoner inn mot de viktigste trendene innen sjømat. Samlet omsetning i disse selskapene har mer enn tredoblet seg.
+      </p>
+
+      <p class="portfolio-sub-label reveal">Aktiv portefølje</p>
+
+      <div class="inv-active-grid">
+
+        <!-- Zooca -->
+        <div class="inv-card inv-card--active reveal">
+          <div class="inv-logo"><img src="logos/Zooca.png" alt="Zooca" style="max-height:78px;"></div>
+          <div class="inv-body">
+            <div class="inv-badge-row">
+              <span class="inv-badge">Aktivt eierskap</span>
+              <a class="inv-website-btn" href="https://zooca.eu/" target="_blank" rel="noopener">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                Nettside
+              </a>
+            </div>
+            <h3 class="inv-tagline">En biomarine pioneer</h3>
+            <p class="inv-desc">Pionér i utvikling av en ny industriell verdikjede basert på Calanus finmarchicus — den mest tallrike dyrearten på planeten. Produserer Calanus® Oil (tredje generasjon omega 3) og Calanus® Hydrolyzate for mennesker og dyr.</p>
+            <div class="inv-meta">
+              <div class="inv-meta-item"><span>Investert</span><strong>Juni 2021</strong></div>
+              <div class="inv-meta-item"><span>Eierandel</span><strong>25,4%</strong></div>
+              <div class="inv-meta-item"><span>Ansatte</span><strong>~30</strong></div>
+              <div class="inv-meta-item"><span>HQ</span><strong>Tromsø</strong></div>
+            </div>
+            <div class="rev-chart">
+              <div class="rev-cols">
+                <div class="rev-col">
+                  <span class="rev-val">61,7</span>
+                  <div class="rev-bar" style="height:55px"></div>
+                  <span class="rev-yr">2021</span>
+                </div>
+                <div class="rev-col">
+                  <span class="rev-val rev-val--hi">90</span>
+                  <div class="rev-bar rev-bar--hi" style="height:80px"></div>
+                  <span class="rev-yr">2025</span>
+                </div>
+              </div>
+              <span class="rev-unit">Omsetning · NOK mill.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Neptun Salmo -->
+        <div class="inv-card inv-card--active reveal d1">
+          <div class="inv-logo"><img src="logos/Neptun Salmo.png" alt="Neptun Salmo"></div>
+          <div class="inv-body">
+            <div class="inv-badge-row">
+              <span class="inv-badge">Aktivt eierskap</span>
+              <a class="inv-website-btn" href="https://www.neptunsalmo.no/" target="_blank" rel="noopener">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                Nettside
+              </a>
+            </div>
+            <h3 class="inv-tagline">Produsent av kvalitetssmolt siden 1990</h3>
+            <p class="inv-desc">To anlegg (Survik og Røykliboten) med konsesjon for 7 millioner smolt. Etter over 30 år med drift er Neptun Salmo godt posisjonert for videre vekst og utvikling i settefisknæringen.</p>
+            <div class="inv-meta">
+              <div class="inv-meta-item"><span>Investert</span><strong>Mai 2025</strong></div>
+              <div class="inv-meta-item"><span>Eierandel</span><strong>57,0%</strong></div>
+              <div class="inv-meta-item"><span>Kapasitet</span><strong>7M smolt</strong></div>
+              <div class="inv-meta-item"><span>HQ</span><strong>Namsos</strong></div>
+            </div>
+            <div class="rev-chart">
+              <div class="rev-cols">
+                <div class="rev-col">
+                  <span class="rev-val rev-val--hi">90,7</span>
+                  <div class="rev-bar rev-bar--hi" style="height:80px"></div>
+                  <span class="rev-yr">2024</span>
+                </div>
+              </div>
+              <span class="rev-unit">Omsetning · NOK mill.</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <p class="portfolio-sub-label reveal">Realiserte investeringer</p>
+
+      <div class="inv-exits-grid">
+
+        <!-- Therma -->
+        <div class="inv-card inv-card--exit reveal">
+          <div class="inv-logo"><img src="logos/Therma.png" alt="Therma Industri"></div>
+          <div class="inv-body">
+            <span class="inv-badge inv-badge--exit">Exit 2021</span>
+            <h3 class="inv-tagline">Kulde – Varme – Energi</h3>
+            <p class="inv-desc">Ledende norsk leverandør av industrielle varme- og kuldesystemer til fiskeoppdrett, næringsmiddelindustri og landbasert oppdrett. ~80 ansatte, landsdekkende.</p>
+            <button class="inv-toggle" onclick="toggleDesc(this)">Les mer</button>
+            <div class="inv-meta">
+              <div class="inv-meta-item"><span>Investert</span><strong>Nov 2019</strong></div>
+              <div class="inv-meta-item"><span>Eierandel</span><strong>80,0%</strong></div>
+            </div>
+            <div class="rev-chart">
+              <div class="rev-cols">
+                <div class="rev-col">
+                  <span class="rev-val">224</span>
+                  <div class="rev-bar" style="height:49px"></div>
+                  <span class="rev-yr">2019</span>
+                </div>
+                <div class="rev-col">
+                  <span class="rev-val rev-val--hi">275</span>
+                  <div class="rev-bar rev-bar--hi" style="height:60px"></div>
+                  <span class="rev-yr">2020</span>
+                </div>
+              </div>
+              <span class="rev-unit">Omsetning · NOK mill.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Åkerblå -->
+        <div class="inv-card inv-card--exit reveal d1">
+          <div class="inv-logo"><img src="logos/Åkerblå.webp" alt="Åkerblå"></div>
+          <div class="inv-body">
+            <span class="inv-badge inv-badge--exit">Exit 2023</span>
+            <h3 class="inv-tagline">Framtidens åker er BLÅ</h3>
+            <p class="inv-desc">Verdens eneste selskap med akkreditering på fiskehelsekontroll, miljøundersøkelser og tekniske tjenester. ~300 ansatte.</p>
+            <button class="inv-toggle" onclick="toggleDesc(this)">Les mer</button>
+            <div class="inv-meta">
+              <div class="inv-meta-item"><span>Investert</span><strong>Feb 2019</strong></div>
+              <div class="inv-meta-item"><span>Eierandel</span><strong>49,0%</strong></div>
+            </div>
+            <div class="rev-chart">
+              <div class="rev-cols">
+                <div class="rev-col">
+                  <span class="rev-val">105</span>
+                  <div class="rev-bar" style="height:14px"></div>
+                  <span class="rev-yr">2018</span>
+                </div>
+                <div class="rev-col">
+                  <span class="rev-val rev-val--hi">455</span>
+                  <div class="rev-bar rev-bar--hi" style="height:60px"></div>
+                  <span class="rev-yr">2023</span>
+                </div>
+              </div>
+              <span class="rev-unit">Omsetning · NOK mill.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Maritech -->
+        <div class="inv-card inv-card--exit reveal d2">
+          <div class="inv-logo"><img src="logos/Maritech.png" alt="Maritech"></div>
+          <div class="inv-body">
+            <span class="inv-badge inv-badge--exit">Exit 2024</span>
+            <h3 class="inv-tagline">Programvare med lukt av sjømat</h3>
+            <p class="inv-desc">70% av all norsk sjømateksport går gjennom Maritech sine systemer. Internasjonal tilstedeværelse i 5 land. ~116 ansatte.</p>
+            <button class="inv-toggle" onclick="toggleDesc(this)">Les mer</button>
+            <div class="inv-meta">
+              <div class="inv-meta-item"><span>Investert</span><strong>Des 2017</strong></div>
+              <div class="inv-meta-item"><span>Eierandel</span><strong>95,0%</strong></div>
+            </div>
+            <div class="rev-chart">
+              <div class="rev-cols">
+                <div class="rev-col">
+                  <span class="rev-val">69</span>
+                  <div class="rev-bar" style="height:19px"></div>
+                  <span class="rev-yr">2017</span>
+                </div>
+                <div class="rev-col">
+                  <span class="rev-val rev-val--hi">220</span>
+                  <div class="rev-bar rev-bar--hi" style="height:60px"></div>
+                  <span class="rev-yr">2024</span>
+                </div>
+              </div>
+              <span class="rev-unit">Omsetning · NOK mill.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- VAQ -->
+        <div class="inv-card inv-card--exit reveal d3">
+          <div class="inv-logo"><img src="logos/Vaq.png" alt="VAQ"></div>
+          <div class="inv-body">
+            <span class="inv-badge inv-badge--exit">Exit 2024</span>
+            <h3 class="inv-tagline">Ressurseffektive landbaserte oppdrettsanlegg</h3>
+            <p class="inv-desc">Ledende leverandør av resirkuleringssystemer (RAS) for landbasert fiskeoppdrett i Norge og internasjonalt. ~40 ansatte.</p>
+            <button class="inv-toggle" onclick="toggleDesc(this)">Les mer</button>
+            <div class="inv-meta">
+              <div class="inv-meta-item"><span>Investert</span><strong>Juli 2022</strong></div>
+              <div class="inv-meta-item"><span>Eierandel</span><strong>73,0%</strong></div>
+            </div>
+            <div class="rev-chart">
+              <div class="rev-cols">
+                <div class="rev-col">
+                  <span class="rev-val">66</span>
+                  <div class="rev-bar" style="height:12px"></div>
+                  <span class="rev-yr">2022</span>
+                </div>
+                <div class="rev-col">
+                  <span class="rev-val rev-val--hi">331</span>
+                  <div class="rev-bar rev-bar--hi" style="height:60px"></div>
+                  <span class="rev-yr">2023</span>
+                </div>
+              </div>
+              <span class="rev-unit">Omsetning · NOK mill.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- NP Innovation -->
+        <div class="inv-card inv-card--exit reveal d4">
+          <div class="inv-logo"><img src="logos/NP-INNOVATION.webp" alt="NP Innovation" style="max-height:56px;"></div>
+          <div class="inv-body">
+            <span class="inv-badge inv-badge--exit">Exit 2025</span>
+            <h3 class="inv-tagline">Reinventing water treatment</h3>
+            <p class="inv-desc">Vannbehandlingsteknologi (trommelfilter, skivefilter, CO2-luftere) til fiskeoppdrett og industri. Grunnlagt av en internasjonal guru innen RAS. ~15 ansatte.</p>
+            <button class="inv-toggle" onclick="toggleDesc(this)">Les mer</button>
+            <div class="inv-meta">
+              <div class="inv-meta-item"><span>Investert</span><strong>Sep 2018</strong></div>
+              <div class="inv-meta-item"><span>Eierandel</span><strong>49,3%</strong></div>
+            </div>
+            <div class="rev-chart">
+              <div class="rev-cols">
+                <div class="rev-col">
+                  <span class="rev-val">50</span>
+                  <div class="rev-bar" style="height:16px"></div>
+                  <span class="rev-yr">2018</span>
+                </div>
+                <div class="rev-col">
+                  <span class="rev-val rev-val--hi">193</span>
+                  <div class="rev-bar rev-bar--hi" style="height:60px"></div>
+                  <span class="rev-yr">2025</span>
+                </div>
+              </div>
+              <span class="rev-unit">Omsetning · SEK mill.</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────── TEAM ─────────────────────────── -->
+  <section class="section team-bg" id="team">
+    <div class="container">
+      <span class="label reveal">Hvem er vi</span>
+      <h2 class="section-heading reveal d1">
+        Teamet bak<br><em>Broodstock Capital</em>
+      </h2>
+
+      <p class="reveal d2" style="max-width:720px;font-size:1.05rem;line-height:1.85;color:var(--muted);margin-top:2rem;margin-bottom:0;">
+        Teamet i Broodstock Capital består av fire ansatte og tilknyttede industrirådgivere. Vi er en langsiktig, fleksibel og verdiskapende partner for nordiske sjømatbedrifter, og vår ambisjon er å utvikle morgendagens bedrifter som bidrar til en bærekraftig sjømatnæring. Vi ønsker å være en trygg, troverdig, og langsiktig lagspiller.
+      </p>
+
+      <div class="team-grid">
+
+        <!-- Jan Erik Løvik -->
+        <div class="team-card reveal">
+          <div class="team-photo-wrap">
+            <img src="team/60cf80a819aabfdfdc04f837_jan-erik-lovik.jpg" alt="Jan Erik Løvik">
+            <div class="team-photo-overlay"></div>
+          </div>
+          <div class="team-info">
+            <div class="team-name">Jan Erik Løvik</div>
+            <div class="team-title">Managing Partner</div>
+            <div class="team-contacts">
+              <a class="team-contact-link" href="tel:+4790601993">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.35 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 5.47 5.47l.96-.96a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                +47 90 60 19 93
+              </a>
+              <a class="team-contact-link" href="mailto:jel@broodstock.no">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                jel@broodstock.no
+              </a>
+            </div>
+          </div>
+          <div class="team-bio-wrap" id="bio-jel">
+            <div class="team-bio">
+              <p>Jan Erik Løvik (f. 1974) har 15 års erfaring fra Management Consulting fra Arkwright og Sensacon. Etablerte Sensacon i 2008 og var Managing Director til mai 2016. Medgrunnlegger av FSV Group og Broodstock Capital.</p>
+              <div class="team-bio-section">
+                <h4>Spesialkompetanse</h4>
+                <ul>
+                  <li>M&A</li>
+                  <li>Finansiering (Egenkapital og gjeld)</li>
+                  <li>Finansiell analyse og verdsettelse</li>
+                  <li>Strategi og selskapsutvikling</li>
+                  <li>Private Equity – investering</li>
+                  <li>Styreverv</li>
+                </ul>
+              </div>
+              <div class="team-bio-section">
+                <h4>Erfaring</h4>
+                <ul>
+                  <li>2016 – dd: Broodstock Capital AS (Medstifter og Managing Partner)</li>
+                  <li>2008 – 2016: Sensacon AS (Stifter og Managing Director)</li>
+                  <li>2007 – 2008: Handelsbanken</li>
+                  <li>1999 – 2007: Arkwright AS (Associate Director og medeier)</li>
+                </ul>
+              </div>
+              <div class="team-bio-section">
+                <h4>Utdanning</h4>
+                <ul>
+                  <li>1999: Siviløkonom, Norges Handelshøyskole (NHH)</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <button class="team-expand-btn" onclick="toggleBio('bio-jel', this)">
+            <span>Mer om Jan Erik</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+        </div>
+
+        <!-- Håkon Aglen Fredriksen -->
+        <div class="team-card reveal d1">
+          <div class="team-photo-wrap">
+            <img src="team/60cf80a819aabfd39e04f834_hakon-aglen-fredriksen.jpg" alt="Håkon Aglen Fredriksen">
+            <div class="team-photo-overlay"></div>
+          </div>
+          <div class="team-info">
+            <div class="team-name">Håkon A. Fredriksen</div>
+            <div class="team-title">Partner</div>
+            <div class="team-contacts">
+              <a class="team-contact-link" href="tel:+4790130185">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.35 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 5.47 5.47l.96-.96a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                +47 90 13 01 85
+              </a>
+              <a class="team-contact-link" href="mailto:haf@broodstock.no">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                haf@broodstock.no
+              </a>
+            </div>
+          </div>
+          <div class="team-bio-wrap" id="bio-haf">
+            <div class="team-bio">
+              <p>Håkon Aglen Fredriksen (f. 1979) har vært med siden etableringen av Broodstock. Har 15 års erfaring fra private equity og aktivt eierskap i små og mellomstore selskaper, inkludert investeringsprosesser, styre- og strategiarbeid, samt exit-prosesser.</p>
+              <div class="team-bio-section">
+                <h4>Spesialkompetanse</h4>
+                <ul>
+                  <li>Private Equity og aktivt eierskap</li>
+                  <li>Teknologi</li>
+                  <li>M&A og finansiering</li>
+                  <li>Finansiell analyse og verdsettelse</li>
+                  <li>Strategi og selskapsutvikling</li>
+                  <li>Styrearbeid</li>
+                </ul>
+              </div>
+              <div class="team-bio-section">
+                <h4>Erfaring</h4>
+                <ul>
+                  <li>2016 – dd: Broodstock Capital AS (Partner)</li>
+                  <li>2012 – 2016: Midvestor Management AS (Managing partner)</li>
+                  <li>2007 – 2013: Midvestor Management AS (Partner)</li>
+                  <li>2005 – 2007: Pareto Securities (Equity analyst)</li>
+                  <li>1998 – 2000: Luftforsvaret (Crew chief)</li>
+                </ul>
+              </div>
+              <div class="team-bio-section">
+                <h4>Utdanning</h4>
+                <ul>
+                  <li>2005: Siv.ing Industriell økonomi, NTNU</li>
+                  <li>2004: Financial engineering, Karlsruhe Institute of Tech.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <button class="team-expand-btn" onclick="toggleBio('bio-haf', this)">
+            <span>Mer om Håkon</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+        </div>
+
+        <!-- Pål Kristian Moe -->
+        <div class="team-card reveal d2">
+          <div class="team-photo-wrap">
+            <img src="team/60cf80a819aabf6c9304f835_pal-kristian-moe.jpg" alt="Pål Kristian Moe">
+            <div class="team-photo-overlay"></div>
+          </div>
+          <div class="team-info">
+            <div class="team-name">Pål Kristian Moe</div>
+            <div class="team-title">Partner</div>
+            <div class="team-contacts">
+              <a class="team-contact-link" href="tel:+4790045618">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.35 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 5.47 5.47l.96-.96a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                +47 90 04 56 18
+              </a>
+              <a class="team-contact-link" href="mailto:pkm@broodstock.no">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                pkm@broodstock.no
+              </a>
+            </div>
+          </div>
+          <div class="team-bio-wrap" id="bio-pkm">
+            <div class="team-bio">
+              <p>Pål Kristian Moe (f. 1967) kom inn som partner i november 2020. Bred erfaring fra ledelse, M&A og finansrådgivning. Fire år innen markedsføring, ti år innen Investment Banking/Corporate Finance og 16+ år innen kapitalforvaltning (PE).</p>
+              <div class="team-bio-section">
+                <h4>Spesialkompetanse</h4>
+                <ul>
+                  <li>M&A og IPO</li>
+                  <li>Finansiering (Egenkapital og gjeld)</li>
+                  <li>Finansiell analyse og verdsettelse</li>
+                  <li>Private Equity – investering</li>
+                  <li>Merkevarestrategi og corporate branding</li>
+                  <li>Styreverv</li>
+                </ul>
+              </div>
+              <div class="team-bio-section">
+                <h4>Erfaring</h4>
+                <ul>
+                  <li>2020 – dd: Broodstock Capital AS (Partner)</li>
+                  <li>2018 – 2020: Impello Management AS (Partner)</li>
+                  <li>2013 – 2017: Investinor AS (Head of Growth Equity)</li>
+                  <li>2005 – 2012: Staur Holding AS (CEO)</li>
+                  <li>2003 – 2005: First Securities AS – Corporate Finance (Director)</li>
+                </ul>
+              </div>
+              <div class="team-bio-section">
+                <h4>Utdanning</h4>
+                <ul>
+                  <li>2017: INSEAD – Leading from the Chair</li>
+                  <li>1992: M.Sc. fiskeri- og havbruksvitenskap, Universitetet i Tromsø</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <button class="team-expand-btn" onclick="toggleBio('bio-pkm', this)">
+            <span>Mer om Pål Kristian</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+        </div>
+
+        <!-- Roar Øverås -->
+        <div class="team-card reveal d3">
+          <div class="team-photo-wrap">
+            <img src="team/60cf80a819aabf769904f833_roar-overas.jpg" alt="Roar Øverås">
+            <div class="team-photo-overlay"></div>
+          </div>
+          <div class="team-info">
+            <div class="team-name">Roar Øverås</div>
+            <div class="team-title">Partner</div>
+            <div class="team-contacts">
+              <a class="team-contact-link" href="tel:+4741563245">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.35 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 5.47 5.47l.96-.96a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                +47 41 56 32 45
+              </a>
+              <a class="team-contact-link" href="mailto:ro@broodstock.no">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                ro@broodstock.no
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────── NEWS ─────────────────────────── -->
+  <section class="section news-bg" id="nyheter">
+    <div class="container">
+      <span class="label reveal">Nyheter</span>
+      <h2 class="section-heading reveal d1">Siste nytt</h2>
+
+      <div class="news-list">
+        <a class="news-row reveal" href="https://broodstock.no/broodstock-capital-investerer-i-settefiskprodusenten-neptun-salmo-as/" target="_blank" rel="noopener">
+          <span class="news-row-date">20.06.2025</span>
+          <span class="news-row-title">Broodstock Capital investerer i settefiskprodusenten Neptun Salmo AS</span>
+          <svg class="news-row-arrow" width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 9h12M10 5l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="news-row reveal d1" href="https://broodstock.no/another-good-exit-for-broodstock-capital/" target="_blank" rel="noopener">
+          <span class="news-row-date">20.02.2025</span>
+          <span class="news-row-title">Another good exit for Broodstock Capital</span>
+          <svg class="news-row-arrow" width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 9h12M10 5l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="news-row reveal d2" href="https://broodstock.no/broodstock-has-sold-its-ras-supplier-vaq-to-endur/" target="_blank" rel="noopener">
+          <span class="news-row-date">23.12.2024</span>
+          <span class="news-row-title">Broodstock has sold its RAS supplier, VAQ, to Endúr</span>
+          <svg class="news-row-arrow" width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 9h12M10 5l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="news-row reveal d3" href="https://broodstock.no/kjoper-tilbake-broodstock-capital-as/" target="_blank" rel="noopener">
+          <span class="news-row-date">07.03.2024</span>
+          <span class="news-row-title">Kjøper tilbake Broodstock Capital AS</span>
+          <svg class="news-row-arrow" width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 9h12M10 5l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="news-row reveal d4" href="https://broodstock.no/cai-software-llc-kjoper-maritech-as/" target="_blank" rel="noopener">
+          <span class="news-row-date">28.02.2024</span>
+          <span class="news-row-title">CAI Software, LLC kjøper Maritech AS</span>
+          <svg class="news-row-arrow" width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 9h12M10 5l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────── FOOTER ─────────────────────────── -->
+  <footer>
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo-wrap">
+          <img src="brand_assets/Broodstock logo.svg" alt="Broodstock Capital">
+        </div>
+        <p class="footer-tagline">
+          Lokal tilstedeværelse og globalt nedslagsfelt innen sjømatnæringen.
+        </p>
+      </div>
+      <ul class="footer-nav">
+        <li><a href="#misjon">Om oss</a></li>
+        <li><a href="#hva-vi-gjor">Hva vi gjør</a></li>
+        <li><a href="#kriterier">Kriterier</a></li>
+        <li><a href="#portefolje">Portefølje</a></li>
+        <li><a href="#nyheter">Nyheter</a></li>
+        <li><a href="https://broodstock.no" target="_blank" rel="noopener">broodstock.no ↗</a></li>
+      </ul>
+    </div>
+    <div class="footer-addresses">
+      <div class="footer-address">
+        <div class="footer-address-city">Molde</div>
+        <p>Sandvegen 9<br>6413 Molde</p>
+      </div>
+      <div class="footer-address">
+        <div class="footer-address-city">Trondheim</div>
+        <p>Havnegata 7, Heis F, 4 etasje<br>7010 Trondheim</p>
+      </div>
+      <div class="footer-address">
+        <div class="footer-address-city">Namsos</div>
+        <p>Søren R Thornæs Vei 10<br>7800 Namsos</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2025 Broodstock Capital AS. Alle rettigheter forbeholdt.</p>
+      <p class="footer-copy">Oslo, Norge</p>
+    </div>
+  </footer>
+
+  <!-- ─────────────────────────── SCRIPTS ─────────────────────────── -->
+  <script>
+    /* ── Nav scroll state ── */
+    const nav = document.getElementById('main-nav');
+    const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 40);
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    /* ── Rising bubbles ── */
+    const pool = document.getElementById('bubbles-container');
+
+    function spawnBubble() {
+      const b = document.createElement('div');
+      b.className = 'bbl';
+      const sz  = Math.random() * 18 + 3;
+      const dur = Math.random() * 18 + 10;
+      const del = Math.random() * 6;
+      const dx  = (Math.random() - 0.5) * 120;
+      b.style.cssText = `
+        width:${sz}px; height:${sz}px;
+        left:${Math.random() * 100}%;
+        animation-duration:${dur}s;
+        animation-delay:${del}s;
+        --bx:${dx}px;
+      `;
+      pool.appendChild(b);
+      setTimeout(() => b.remove(), (dur + del) * 1000);
+    }
+
+    for (let i = 0; i < 18; i++) spawnBubble();
+    setInterval(() => { if (pool.children.length < 22) spawnBubble(); }, 1800);
+
+    /* ── Scroll reveal ── */
+    const revealEls = document.querySelectorAll('.reveal');
+    const ro = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          ro.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach(el => ro.observe(el));
+
+    /* ── Animated counters ── */
+    const counters = document.querySelectorAll('[data-count]');
+    const co = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        const target = +e.target.dataset.count;
+        const t0 = performance.now();
+        const dur = 1600;
+
+        (function tick(now) {
+          const progress = Math.min((now - t0) / dur, 1);
+          const ease = 1 - Math.pow(1 - progress, 3);
+          e.target.textContent = Math.round(ease * target);
+          if (progress < 1) requestAnimationFrame(tick);
+        })(t0);
+
+        co.unobserve(e.target);
+      });
+    }, { threshold: 0.6 });
+    counters.forEach(el => co.observe(el));
+
+    /* ── Team bio expand/collapse ── */
+    function toggleBio(id, btn) {
+      const wrap = document.getElementById(id);
+      const open = wrap.classList.toggle('open');
+      btn.classList.toggle('open', open);
+      const span = btn.querySelector('span');
+      const name = span.dataset.name || (span.dataset.name = span.textContent.replace('Mer om ', ''));
+      span.textContent = open ? 'Skjul ' + name : 'Mer om ' + name;
+    }
+
+    /* ── Expand/collapse description ── */
+    function toggleDesc(btn) {
+      const desc = btn.previousElementSibling;
+      const expanded = desc.classList.toggle('expanded');
+      btn.textContent = expanded ? 'Les mindre' : 'Les mer';
+    }
+  </script>
+</body>
+</html>
